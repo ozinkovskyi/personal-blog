@@ -1,0 +1,27 @@
+---
+import { getCollection } from "astro:content";
+import "../styles/global.css";
+
+const posts = (await getCollection("posts", ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>blog</title>
+    <link rel="alternate" type="application/rss+xml" title="RSS" href="/rss.xml" />
+  </head>
+  <body class="max-w-2xl mx-auto py-12 px-4 prose prose-invert">
+    <h1>blog</h1>
+    <ul class="list-none p-0">
+      {posts.map((post) => (
+        <li class="mb-4">
+          <a href={`/posts/${post.slug}/`}>{post.data.title}</a>
+          <span class="block text-sm opacity-60">{post.data.pubDate.toLocaleDateString()}</span>
+        </li>
+      ))}
+    </ul>
+  </body>
+</html>

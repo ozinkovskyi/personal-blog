@@ -1,0 +1,39 @@
+---
+title: "Why I switched to Astro"
+description: "After three years on Next.js, the slow build times finally got to me."
+pubDate: 2026-02-14
+tags: [astro, web-dev]
+---
+
+I rebuilt this blog over the weekend. Was on Next.js for three years. Loved it for a long time. Then the build times started feeling slow, the mental model started feeling heavy ("is this a server component or a client component?"), and I realized I just wanted to write words.
+
+So I tried Astro. Here's what changed.
+
+## The mental model is smaller
+
+In Astro, the default is "this is HTML, rendered at build time". You opt INTO interactivity, not OUT of it. For a blog, that means almost nothing ships JavaScript-side.
+
+In Next.js, the default flipped at some point. Even with the App Router, you have to think about which components are server vs client. For a blog, that's overhead you don't need.
+
+## The build is faster
+
+Old blog: ~45s build, 850kB initial JS bundle.
+New blog: ~8s build, 0 bytes of JS for most pages.
+
+Yes, the new bundle is literally zero. Astro strips it all out unless I explicitly ask for it.
+
+## MDX still works
+
+I have one post with embedded React (a comparison chart). Astro handles MDX with React islands — it ships React only on that page. Same DX, way better default.
+
+## What I gave up
+
+Nothing for a blog. If I were building an app, I'd still pick Next.js or Remix. Astro's strength is content sites where you want JS to be the exception, not the rule.
+
+## Hot tips
+
+- `@astrojs/sitemap` is automatic — no config
+- `@astrojs/rss` for the RSS feed; took 5 minutes to set up
+- Cloudflare Pages auto-deploys on push to main; no config
+
+The whole thing is 16 files. Down from like 80.

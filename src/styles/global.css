@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background: #0d1117;
+    color: #c9d1d9;
+    font-family: ui-monospace, SFMono-Regular, monospace;
+  }
+  a {
+    color: #58a6ff;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+  code {
+    background: #161b22;
+    padding: 0.1em 0.3em;
+    border-radius: 3px;
+    font-size: 0.85em;
+  }
+  pre {
+    overflow-x: auto;
+    padding: 1em;
+    border-radius: 6px;
+  }
+}

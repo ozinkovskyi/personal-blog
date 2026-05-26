@@ -1,0 +1,40 @@
+---
+title: "Notes on Rust CLI ergonomics"
+description: "Building a TUI stopwatch helped me understand why Rust CLIs feel different from Go CLIs."
+pubDate: 2026-04-02
+tags: [rust, cli]
+---
+
+I spent a weekend building a TUI stopwatch in Rust to learn the language. The code itself isn't interesting (it's a stopwatch). What was interesting: the texture of writing CLI code in Rust vs Go.
+
+## Both have great CLI ecosystems
+
+Go has `cobra`. Rust has `clap`. Both are great. Both auto-generate help text. Both handle subcommands. The DX is comparable.
+
+## Errors feel different
+
+In Go, errors are `if err != nil` everywhere. It's a lot of typing. After a while you stop noticing.
+
+In Rust, `?` does what `if err != nil { return ... }` does, but in one character. Cumulatively, that's 30-50% less code in error-heavy paths.
+
+But Rust's error TYPES are more work. You define your error enum, derive `thiserror`, add variants. In Go you `fmt.Errorf("wrapped: %w", err)` and move on.
+
+So: less code per error, more design per error type. For a small CLI, this evens out.
+
+## Lifetimes are mostly invisible at this scale
+
+I expected to fight the borrow checker. I fought it twice — both times because I was trying to hold a reference across an async boundary. Restructuring fixed it both times.
+
+For a 600-line CLI, lifetimes aren't the friction point I expected. The friction point is async (when you need it) and macros (when you don't quite understand them).
+
+## What I'd reach for Rust for going forward
+
+- Anything where memory safety + performance both matter (parsers, network proxies)
+- CLIs where the cold-start time of Go's runtime is too slow (rare)
+
+What I'd still use Go for:
+
+- Backend services where ergonomics > performance
+- Anything where the team is more comfortable with Go
+
+Rust's not magic. It's another tool. But the texture is genuinely different from Go's, and I get why people pick it for the right problems.

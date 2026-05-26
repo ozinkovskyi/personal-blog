@@ -1,0 +1,40 @@
+---
+title: "Dotfiles, but small"
+description: "My dotfiles repo is ~500 lines and that's intentional."
+pubDate: 2025-11-20
+tags: [tools, productivity]
+---
+
+I see dotfiles repos with thousands of lines of config and dozens of plugins. Mine has 18 files and maybe 500 total lines. Here's why.
+
+## The cost of config
+
+Every line of config:
+- You have to remember why it's there
+- Has to keep working as upstream tools change
+- Has to make sense when you `git blame` it in 2 years
+
+If I can't articulate why a line exists, it gets deleted.
+
+## What I keep
+
+- Shell aliases I use ≥ 3 times/week
+- Tmux keybindings (because the defaults are bad)
+- Vim plugins I'd notice the absence of within an hour
+- Git aliases for the 5 commands I run constantly
+
+## What I don't keep
+
+- Fancy prompts (I use the bash default; one less thing to break on a fresh machine)
+- "Productivity" plugins I tried once and never opened again
+- Color schemes I customized 4 layers deep
+
+## The fresh-machine test
+
+If I get a new laptop, I want to be productive in < 30 min. Big dotfiles repos fail this test — there's always a tool that won't install on the new OS version, or a plugin that broke since I last updated.
+
+Small dotfiles repos pass this test. Mine is `git clone + ./install.sh + done`.
+
+## What about Nix?
+
+I tried it. The reproducibility is real. The investment to learn it deeply enough was more than my "fresh-machine setup" cost ever was, for me. Different tradeoff for different people — but if your dotfiles are already small, Nix's main benefit doesn't apply.
